@@ -1,0 +1,238 @@
+[
+  {
+    "id": "0e545f251a1741a5b57a443940969dd3",
+    "scenario": "new",
+    "engine": "local · qwen3",
+    "state": "Needs review",
+    "draft": "Hi Maya, thanks for reaching out!\n\nUnit 204 at Juniper House is available for October 1. What day and time would work for a tour?\n\nKeyline Leasing",
+    "events": [
+      {
+        "run": "0e545f251a1741a5b57a443940969dd3",
+        "time": "2026-12-30 19:15:47",
+        "action": "Started",
+        "detail": "local · qwen3"
+      },
+      {
+        "run": "0e545f251a1741a5b57a443940969dd3",
+        "time": "2026-12-30 19:15:48",
+        "action": "lookup_availability",
+        "detail": "Juniper House #204 · available"
+      },
+      {
+        "run": "0e545f251a1741a5b57a443940969dd3",
+        "time": "2026-12-30 19:15:52",
+        "action": "check_lead",
+        "detail": "No match"
+      },
+      {
+        "run": "0e545f251a1741a5b57a443940969dd3",
+        "time": "2026-12-30 19:15:55",
+        "action": "save_lead",
+        "detail": "Lead saved"
+      },
+      {
+        "run": "0e545f251a1741a5b57a443940969dd3",
+        "time": "2026-12-30 19:15:57",
+        "action": "draft_reply",
+        "detail": "warm · ready for review"
+      }
+    ],
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "lookup_availability",
+          "arguments": "{}"
+        },
+        "id": "CxsAXaJ6ICOEUiqqVwLMyOsZtHdGcQno"
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "check_lead",
+          "arguments": "{}"
+        },
+        "id": "4EYf3Vg5u6A74LrUIB0iEolA4StcrXdl"
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "save_lead",
+          "arguments": "{}"
+        },
+        "id": "vItpq8QwBCMxMMySDIVMLu3Pant1qGm9"
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "draft_reply",
+          "arguments": "{\"tone\":\"warm\"}"
+        },
+        "id": "KSsFphNp2eSLC2tIWTl5KW5rQndG76BJ"
+      }
+    ]
+  },
+  {
+    "id": "4860bba5cdba442a90bc16551c75339a",
+    "scenario": "repeat",
+    "engine": "local · qwen3",
+    "state": "Needs review",
+    "draft": "Hi Leo, thanks for reaching out!\n\nUnit 301 at Oak & Fifth is available for October 1. What day and time would work for a tour?\n\nKeyline Leasing",
+    "events": [
+      {
+        "run": "4860bba5cdba442a90bc16551c75339a",
+        "time": "2026-12-30 19:15:57",
+        "action": "Started",
+        "detail": "local · qwen3"
+      },
+      {
+        "run": "4860bba5cdba442a90bc16551c75339a",
+        "time": "2026-12-30 19:16:00",
+        "action": "lookup_availability",
+        "detail": "Oak & Fifth #301 · available"
+      },
+      {
+        "run": "4860bba5cdba442a90bc16551c75339a",
+        "time": "2026-12-30 19:16:02",
+        "action": "check_lead",
+        "detail": "Existing lead · skipped save"
+      },
+      {
+        "run": "4860bba5cdba442a90bc16551c75339a",
+        "time": "2026-12-30 19:16:06",
+        "action": "draft_reply",
+        "detail": "warm · ready for review"
+      }
+    ],
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "lookup_availability",
+          "arguments": "{}"
+        },
+        "id": "fN6SVRaqPGXDJoxOzkxQ0mhMN3to5Bpy"
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "check_lead",
+          "arguments": "{}"
+        },
+        "id": "wtpBEm7DDu7lnX1wRmoEKedRrosTB4jT"
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "draft_reply",
+          "arguments": "{\"tone\":\"warm\"}"
+        },
+        "id": "B0VjBG2uFgE2KgMn2s33slJz4EFEc0fm"
+      }
+    ]
+  },
+  {
+    "id": "ad501af83e984d2e8c85beb8d39860b5",
+    "scenario": "unknown",
+    "engine": "local · qwen3",
+    "state": "Needs review",
+    "draft": "Hi Nora, thanks for reaching out!\n\nWe still need to verify October 1 availability for unit 12 at Harbor Lofts. We’ll follow up once we know more.\n\nKeyline Leasing",
+    "events": [
+      {
+        "run": "ad501af83e984d2e8c85beb8d39860b5",
+        "time": "2026-12-30 19:16:06",
+        "action": "Started",
+        "detail": "local · qwen3"
+      },
+      {
+        "run": "ad501af83e984d2e8c85beb8d39860b5",
+        "time": "2026-12-30 19:16:09",
+        "action": "lookup_availability",
+        "detail": "Harbor Lofts #12 · unconfirmed"
+      },
+      {
+        "run": "ad501af83e984d2e8c85beb8d39860b5",
+        "time": "2026-12-30 19:16:13",
+        "action": "check_lead",
+        "detail": "No match"
+      },
+      {
+        "run": "ad501af83e984d2e8c85beb8d39860b5",
+        "time": "2026-12-30 19:16:17",
+        "action": "save_lead",
+        "detail": "Lead saved"
+      },
+      {
+        "run": "ad501af83e984d2e8c85beb8d39860b5",
+        "time": "2026-12-30 19:16:23",
+        "action": "draft_reply",
+        "detail": "warm · verification needed"
+      }
+    ],
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "lookup_availability",
+          "arguments": "{}"
+        },
+        "id": "DG3kNAHN9446fXjaYJ5YAoJ19VkYoDf8"
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "check_lead",
+          "arguments": "{}"
+        },
+        "id": "MOmI5DNGRgEDYIYjSN2llJDgSz0xO49D"
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "save_lead",
+          "arguments": "{}"
+        },
+        "id": "P5mJUKh1tClEo1ZPccQAgovmLzgRZ17Y"
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "draft_reply",
+          "arguments": "{\"tone\":\"warm\"}"
+        },
+        "id": "hGeiBL25mDFVb2ydSDUesKYzbrv3Mz82"
+      }
+    ]
+  },
+  {
+    "id": "d46bd486cfdf40658fded13457ba0992",
+    "scenario": "error",
+    "engine": "local · qwen3",
+    "state": "Failed",
+    "draft": "",
+    "events": [
+      {
+        "run": "d46bd486cfdf40658fded13457ba0992",
+        "time": "2026-12-30 19:16:23",
+        "action": "Started",
+        "detail": "local · qwen3"
+      },
+      {
+        "run": "d46bd486cfdf40658fded13457ba0992",
+        "time": "2026-12-30 19:16:27",
+        "action": "Stopped",
+        "detail": "Inventory timeout"
+      }
+    ],
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "lookup_availability",
+          "arguments": "{}"
+        },
+        "id": "rXTIAMiCLQZ3oLgTXurAkJ4qL5H6wODy"
+      }
+    ]
+  }
+]

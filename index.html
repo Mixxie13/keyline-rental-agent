@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Keyline · Rental Inquiry Agent</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6f3;
+      color: #172f30;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    header {
+      background: #123738;
+      color: white;
+    }
+    nav,
+    main {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+    nav,
+    .row,
+    button,
+    .person,
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    nav {
+      height: 70px;
+    }
+    b.brand {
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    nav span {
+      font-size: 13px;
+      color: #c3d9d5;
+    }
+    .push {
+      margin-left: auto;
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: 1px solid #dce2df;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: white;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    button:hover {
+      border-color: #27837a;
+      filter: brightness(0.97);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    nav button {
+      background: #234849;
+      border-color: #436263;
+    }
+    .hero {
+      margin: 30px 0;
+      position: relative;
+      overflow: hidden;
+      background: #e0eee7;
+      border-radius: 20px;
+      padding: 32px;
+    }
+    .hero svg {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 100%;
+    }
+    .hero div {
+      position: relative;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(28px, 3vw, 39px);
+      letter-spacing: -1.7px;
+      line-height: 1.2;
+      margin: 6px 0 10px;
+    }
+    p,
+    small,
+    .sub {
+      color: #58706e;
+    }
+    .label {
+      font-size: 11px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #36726b;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 33% 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.5px;
+    }
+    aside h2 {
+      margin: 0 0 14px;
+    }
+    .case {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 12px;
+      border-radius: 15px;
+      padding: 18px;
+      gap: 14px;
+    }
+    .case svg {
+      width: 68px;
+      height: 74px;
+      border-radius: 10px;
+      flex: none;
+    }
+    .case strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+    small {
+      display: block;
+      font-weight: 400;
+      font-size: 13px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 3px 8px;
+      background: #e3f3e9;
+      color: #236449;
+      white-space: nowrap;
+    }
+    .case .tag {
+      margin-top: 7px;
+    }
+    .repeat {
+      color: #465e9b;
+      background: #edf0fb;
+    }
+    .unknown {
+      color: #905913;
+      background: #fff1d4;
+    }
+    .error {
+      color: #a34236;
+      background: #fce9e5;
+    }
+    .case.active {
+      box-shadow: 0 0 0 1px #18756b;
+      border-color: #18756b;
+      background: #f3fcf9;
+    }
+    .panel,
+    dialog {
+      background: white;
+      border: 1px solid #dce2df;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 3px 8px #183b3105;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #e6ebe7;
+      margin: 20px 0;
+    }
+    .avatar {
+      border-radius: 50%;
+      background: #fee2c5;
+      color: #834d2b;
+      font-weight: 650;
+      width: 44px;
+      line-height: 44px;
+      text-align: center;
+    }
+    .message {
+      background: #f5f7f6;
+      border-radius: 4px 14px 14px 14px;
+      padding: 17px 20px;
+      margin: 18px 0 24px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+    .primary {
+      background: #11695e;
+      color: white;
+      border: none;
+      padding: 13px 21px;
+    }
+    .foot {
+      font-size: 13px;
+      color: #617472;
+      margin: 18px 0 28px;
+    }
+    #result {
+      margin-top: 18px;
+    }
+    .event {
+      display: grid;
+      grid-template-columns: 78px 1fr 1.6fr;
+      gap: 10px;
+      font-size: 13px;
+      padding: 11px 0;
+      border-bottom: 1px solid #eee;
+    }
+    time {
+      font-variant-numeric: tabular-nums;
+      color: #657976;
+    }
+    dialog {
+      width: min(680px, 95%);
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #10262666;
+    }
+    select {
+      max-width: 100%;
+      margin: 20px 0;
+    }
+    @media (max-width: 980px) {
+      .hero svg {
+        right: -115px;
+      }
+      .grid {
+        grid-template-columns: 310px 1fr;
+      }
+      .row {
+        flex-wrap: wrap;
+      }
+    }
+    @media (max-width: 840px) {
+      .grid {
+        display: block;
+      }
+      .hero svg,
+      nav .hint {
+        display: none;
+      }
+      .hero {
+        padding: 22px;
+      }
+      aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      aside h2 {
+        grid-column: 1/-1;
+        margin: 0;
+      }
+      .case {
+        margin: 0;
+        padding: 12px;
+      }
+      .case svg {
+        width: 46px;
+        height: 62px;
+      }
+      .panel {
+        padding: 18px;
+      }
+      .event {
+        grid-template-columns: 70px 1fr;
+      }
+      .event span {
+        grid-column: 2;
+      }
+      .row .push {
+        margin-left: 0;
+      }
+    }
+    @media (max-width: 540px) {
+      .case svg,
+      nav svg {
+        display: none;
+      }
+      .case strong {
+        font-size: 14px;
+      }
+      nav {
+        gap: 8px;
+      }
+      nav button {
+        padding: 8px;
+      }
+      .case {
+        padding: 10px;
+      }
+      .hero {
+        margin: 18px 0;
+      }
+      nav span {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <svg
+        width="32"
+        height="34"
+        viewBox="0 0 32 34"
+        fill="none"
+        stroke="#adedd1"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      >
+        <path d="M3 31V13L16 3L29 13V29H20V16L12 22V31" /></svg
+      ><b class="brand">Keyline</b
+      ><span class="hint">/ &nbsp; Leasing workspace</span
+      ><span class="push" id="mode"></span
+      ><button onclick="openLog()">Audit log</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <span id="art"></span>
+      <div>
+        <div class="label">Fictional data · Mock inventory and CRM</div>
+        <h1>Rental Inquiry Agent</h1>
+        <p>Check availability, capture leads and review replies.</p>
+      </div>
+    </section>
+    <div class="grid">
+      <aside id="cases"></aside>
+      <div>
+        <section id="inbox" class="panel"></section>
+        <div id="result" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="foot" id="info"></div>
+    <dialog>
+      <div class="row">
+        <h2>Audit log</h2>
+        <button class="push" onclick="this.closest('dialog').close()">
+          Close
+        </button>
+      </div>
+      <div id="history"></div>
+    </dialog>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    function scene(i, wide = false) {
+      const colors = ["#d98961", "#7b989a", "#d1a358", "#bc7868"],
+        sky = ["#e0eee7", "#e2edf4", "#faebda", "#e7e5d8"];
+      function block(x, y, k) {
+        let w = k === 1 ? 102 : 84,
+          windows = "";
+        for (let a = 0; a < 3; a++)
+          for (let b = 0; b < 4; b++) {
+            let dx = 9 + (a * (w - 16)) / 3,
+              dy = 10 + b * 29;
+            windows += `<path fill="#25494b" d="M${dx} ${dy}h13v19h-13z"/><path fill="#a4c7bf" d="M${dx + 2} ${dy + 2}h4v15h-4z"/>`;
+          }
+        return `<g transform="translate(${x} ${y})"><path fill="#426263" d="M0 0l-29 15v150H0z"/><path fill="${colors[k]}" d="M0 0h${w}v160H0z"/><path d="M-3 0H${w + 3}" stroke="#203e40" stroke-width="5"/>${windows}</g>`;
+      }
+      function tree(x, y, s) {
+        return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="19" ry="38" fill="#39796c"/><ellipse cx="-7" rx="12" ry="36" fill="#68a28a"/><path d="M0 62V-16M0 7l-10-14M0 22l10-17" stroke="#214b45" stroke-width="2" fill="none"/></g>`;
+      }
+      return `<svg aria-hidden="true" viewBox="${wide ? "0 0 470 180" : "180 38 119 132"}" preserveAspectRatio="xMidYMid slice"><rect width="470" height="180" fill="${sky[i]}"/><circle cx="${wide ? 135 : 201}" cy="66" r="32" fill="#ffcb83"/><path d="M20 180Q140 50 300 135T510 75V180" fill="#a3c7af"/><path d="M34 76q6-2 10 4q3-7 10-6m12-20q5-2 9 3q3-6 9-5" fill="none" stroke="#426263" stroke-width="2"/>${block(120, 103, 2) + block(332, 66, 1) + block(211, 40 + i * 9, i) + tree(113, 138, 0.8) + tree(184, 128, 1) + tree(307, 143, 0.7) + tree(408, 107, 1.4) + tree(447, 123, 1.2)}<path d="M0 180Q120 151 244 170T490 148V180" fill="#23594f"/></svg>`;
+    }
+    $("art").innerHTML = scene(0, true);
+    let data,
+      key = "new",
+      busy = false;
+    function escapeText(value) {
+      const node = document.createElement("span");
+      node.textContent = value;
+      return node.innerHTML;
+    }
+    function trace(r) {
+      return (
+        '<p class="foot">' +
+        escapeText(r.engine) +
+        " · UTC</p>" +
+        r.events
+          .map(
+            (e) =>
+              `<div class="event"><time>${e.time.slice(11)}</time><b>${escapeText(e.action)}</b><span>${escapeText(e.detail)}</span></div>`,
+          )
+          .join("")
+      );
+    }
+    function openLog() {
+      $("history").innerHTML = data.runs.length
+        ? `<select aria-label="Run" onchange="showLog(this.value)">${data.runs.map((r, i) => `<option value="${i}">${r.events[0]?.time || ""} · ${data.cases[r.scenario][1]} · ${r.state}</option>`).join("")}</select><div id="log"></div>`
+        : "<p>No runs yet.</p>";
+      if (data.runs.length) showLog(0);
+      document.querySelector("dialog").showModal();
+    }
+    function showLog(i) {
+      $("log").innerHTML = output(data.runs[i]);
+    }
+    function output(r) {
+      return `<div class="row"><h2>${r.draft ? "Reply draft" : "Agent activity"}</h2><span class="push tag ${r.state == "Failed" ? "error" : r.state == "Needs review" ? "unknown" : ""}">${r.state}</span></div>
+ ${r.draft ? `<div class="message">${escapeText(r.draft)}</div>` : ""}
+ ${r.state == "Needs review" ? `<div class="row"><button class="primary" onclick="review('${r.id}','Approved')">Approve draft</button><button onclick="review('${r.id}','Rejected')">Reject</button><small>Review only · no delivery</small></div>` : ""}
+ <hr><b>Tool activity</b>${trace(r)}`;
+    }
+    function draw() {
+      $("mode").textContent =
+        data.mode == "scripted"
+          ? "Scripted · no LLM"
+          : data.mode + " · " + data.model;
+      $("cases").innerHTML =
+        "<h2>Demo scenarios</h2>" +
+        Object.entries(data.cases)
+          .map(
+            ([id, [title, name, property, unit]], i) =>
+              `<button class="case ${key === id ? "active" : ""}" aria-pressed="${key === id}" onclick="key='${id}';draw()">${scene(i)}<span><strong>${name}</strong><small>${property} · ${unit}</small><span class="tag ${id}">${title}</span></span></button>`,
+          )
+          .join("");
+      let [title, name, property, unit, beds, rent, msg, email] =
+          data.cases[key],
+        r = data.runs.find((x) => x.scenario === key);
+      $("inbox").innerHTML =
+        `<div class="row"><h2>Incoming inquiry</h2><span class="push tag ${key}">${title}</span></div><hr>
+ <div class="person"><div class="avatar">${name
+   .split(" ")
+   .map((x) => x[0])
+   .join("")}</div><div><b>${name}</b><small>${email}</small></div></div>
+ <div class="message">${msg}</div><div class="label">Requested property</div>
+ <div class="row" style="margin-top:6px"><b>${property} · Unit ${unit}</b><span class="sub">${beds} &nbsp; / &nbsp; ${rent} per month</span></div>
+ <hr><div class="row"><small>Human approval required</small><button class="primary push" onclick="act('/run',{case:key})">${busy ? "Working…" : r ? "Run again →" : "Run agent →"}</button></div>`;
+      $("result").innerHTML = busy
+        ? "<p>Processing inquiry…</p>"
+        : r
+          ? '<section class="panel">' + output(r) + "</section>"
+          : "";
+      $("info").textContent =
+        "Fictional data · Mock inventory and CRM · Leads: " +
+        data.leads +
+        " · Delivery disabled";
+      document.querySelectorAll("button").forEach((b) => (b.disabled = busy));
+    }
+    function review(id, decision) {
+      document.querySelector("dialog").close();
+      act("/review", { id, decision });
+    }
+    async function act(path, body) {
+      if (busy) return;
+      busy = true;
+      draw();
+      try {
+        const response = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        if (!response.ok) throw Error();
+        await loadState();
+        $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch {
+        busy = false;
+        draw();
+        $("result").textContent =
+          "Could not update. Refresh to check the latest run.";
+      }
+    }
+    async function loadState() {
+      data = await (await fetch("/api")).json();
+      busy = false;
+      draw();
+    }
+    loadState().catch(
+      () => ($("info").textContent = "Could not reach the local server."),
+    );
+  </script>
+</html>
